@@ -1,13 +1,13 @@
 # watcher
 
-Polls public Binance traders about every 10 minutes and sends a phone push when a position is opened, increased, decreased, or closed. Each push is titled with the trader's name.
+Polls public Binance traders about every minute and sends a phone push when a position is opened, increased, decreased, or closed. Each push is titled with the trader's name.
 
 Current traders:
 
 - **电鱼哥实盘** (`5193051957037235200`) — Binance Smart Money open positions, same as before.
 - **熬鹰资本** (`5075281354358777856`) — the public Binance Copy Trading lead portfolio whose bio links X `@thankUcrypto`. Live positions are hidden on Binance, so this watcher reconstructs them from public copy-trading order history. That lead account is not the same as his private book.
 
-Each Actions run polls six times in one job (about 10 minutes apart), stores state on disk between polls, writes it to the Actions cache at the end, and then dispatches the next run so monitoring continues without depending on GitHub cron. A scheduled trigger is kept as a backup; if a loop is already in progress or queued, the scheduled run exits early.
+Each Actions run polls 60 times in one job (about 1 minute apart), stores state on disk between polls, writes it to the Actions cache at the end, and then dispatches the next run so monitoring continues without depending on GitHub cron. A scheduled trigger is kept as a backup; if a loop is already in progress or queued, the scheduled run exits early.
 
 Previous state is stored in the Actions cache, not in this repository. API credentials and the push topic are repository secrets. The first run after adding a trader seeds state and does not notify.
 
