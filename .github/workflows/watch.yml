@@ -61,7 +61,7 @@ jobs:
           key: trader-state-${{ github.run_id }}
           restore-keys: |
             trader-state-
-      - name: Poll every 60 seconds
+      - name: Poll every 45 minutes (Kopyon quota)
         env:
           KOPYON_KEY: ${{ secrets.KOPYON_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -69,8 +69,8 @@ jobs:
         run: |
           set -uo pipefail
           fail=0
-          for i in $(seq 1 60); do
-            echo "=== iteration $i/60 $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
+          for i in $(seq 1 1); do
+            echo "=== iteration $i/1 $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
             if [ "$i" -gt 1 ]; then
               unset SEND_TEST
             fi
@@ -78,10 +78,8 @@ jobs:
               echo "iteration $i failed" >&2
               fail=1
             fi
-            if [ "$i" -lt 60 ]; then
-              echo "sleeping 60s until next poll"
-              sleep 60
-            fi
+            echo "sleeping 2700s before chaining next poll (Kopyon 10k/30d quota)"
+            sleep 2700
           done
           exit "$fail"
       - name: Chain next run
