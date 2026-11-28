@@ -24,12 +24,7 @@ CT_BASE = "https://api.kopyon.com/v5/binance-copy-trading/"
 STATE = Path(os.environ.get("STATE_PATH", "state.json"))
 
 TRADERS = [
-    {
-        "id": DIANYU_ID,
-        "name": "电鱼哥实盘",
-        "title": "DianYuGe trade",
-        "source": "smart-money",
-    },
+    # 电鱼哥 removed 2026-11-28 to save Kopyon quota (smart-money cost 2 requests/poll).
     {
         "id": AOYING_ID,
         "name": "熬鹰资本",

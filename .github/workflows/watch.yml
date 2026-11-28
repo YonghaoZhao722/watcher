@@ -61,7 +61,7 @@ jobs:
           key: trader-state-${{ github.run_id }}
           restore-keys: |
             trader-state-
-      - name: Poll every 45 minutes (Kopyon quota)
+      - name: Poll every 15 minutes (Kopyon quota)
         env:
           KOPYON_KEY: ${{ secrets.KOPYON_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -78,8 +78,8 @@ jobs:
               echo "iteration $i failed" >&2
               fail=1
             fi
-            echo "sleeping 2700s before chaining next poll (Kopyon 10k/30d quota)"
-            sleep 2700
+            echo "sleeping 900s before chaining next poll (Kopyon 10k/30d quota)"
+            sleep 900
           done
           exit "$fail"
       - name: Chain next run
